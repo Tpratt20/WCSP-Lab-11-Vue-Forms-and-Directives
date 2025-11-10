@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Class Demo</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+
+</head>
+
+<body>
+
+    <div id="app">
+        <h1>Please enter a number in each box</h1>
+        <input type="number" v-model="entry1">
+        <br>
+        <input type="number" v-model="entry2">
+        <p>Box One Value: {{ entry1 }}</p>
+        <p>Box Two Value: {{ entry2 }}</p>
+        <p v-if="entry1 && entry2">Multiplied: {{ calculated }}</p>
+
+
+    </div>
+
+    <script>
+
+        const { createApp, ref, computed } = Vue
+
+        createApp({
+            setup() {
+
+                const entry1 = ref('')
+                const entry2 = ref('')
+
+                const calculated = computed( () => {
+                    
+                   return (entry1.value * entry2.value)
+                })
+                
+                return {
+                    entry1,
+                    entry2,
+                    calculated
+                }
+            }
+        }).mount('#app')
+
+
+    </script>
+
+</body>
+
+</html>

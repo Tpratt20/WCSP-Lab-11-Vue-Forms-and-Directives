@@ -1,0 +1,20 @@
+#student-table {
+    max-height: 400px;
+    overflow: scroll;
+}
+
+th, tr {
+    width: 25%;
+}
+
+/* a class applied only if it's associated checkbox is checked */
+.present {
+    color: gray;
+    font-style: italic;
+}
+
+/* a class applied if the checkbox is not checked */
+.absent {
+    color: black;
+    font-weight: bold;
+}
